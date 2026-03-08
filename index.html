@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chúc Mừng 8/3 💐</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --rose: #c8496a;
+        --blush: #f2afc3;
+        --cream: #fdf6ee;
+        --gold: #d4a853;
+        --deep: #3a1a28;
+        --pink-light: #fce8ef;
+      }
+
+      body {
+        background: var(--cream);
+        font-family: "Cormorant Garamond", serif;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* Custom cursor */
+      .cursor {
+        width: 12px;
+        height: 12px;
+        background: var(--rose);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s ease;
+      }
+      .cursor-trail {
+        width: 28px;
+        height: 28px;
+        border: 1.5px solid var(--blush);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: all 0.25s ease;
+        opacity: 0.6;
+      }
+
+      /* Petals falling */
+      .petal {
+        position: fixed;
+        top: -40px;
+        width: 14px;
+        height: 18px;
+        background: radial-gradient(ellipse at 30% 30%, #f9d0e0, var(--blush));
+        border-radius: 80% 10% 80% 10%;
+        pointer-events: none;
+        z-index: 10;
+        animation: fall linear infinite;
+        opacity: 0.85;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(0) rotate(0deg) translateX(0);
+          opacity: 0.9;
+        }
+        50% {
+          transform: translateY(50vh) rotate(180deg) translateX(30px);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg) translateX(-20px);
+          opacity: 0;
+        }
+      }
+
+      /* Header */
+      header {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .bg-gradient {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(200, 73, 106, 0.12) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 20%,
+            rgba(242, 175, 195, 0.18) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 60% 80%,
+            rgba(212, 168, 83, 0.08) 0%,
+            transparent 50%
+          ),
+          var(--cream);
+      }
+
+      /* Decorative circles */
+      .deco-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(200, 73, 106, 0.15);
+        animation: breathe 6s ease-in-out infinite;
+      }
+      .ring1 {
+        width: 500px;
+        height: 500px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .ring2 {
+        width: 700px;
+        height: 700px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation-delay: 1s;
+      }
+      .ring3 {
+        width: 900px;
+        height: 900px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation-delay: 2s;
+      }
+      @keyframes breathe {
+        0%,
+        100% {
+          opacity: 0.4;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: translate(-50%, -50%) scale(1.03);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .date-badge {
+        display: inline-block;
+        font-size: 0.85rem;
+        letter-spacing: 0.35em;
+        color: var(--rose);
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+        opacity: 0;
+        animation: fadeUp 1s ease 0.3s forwards;
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(4rem, 12vw, 9rem);
+        font-weight: 700;
+        color: var(--deep);
+        line-height: 0.9;
+        opacity: 0;
+        animation: fadeUp 1s ease 0.6s forwards;
+      }
+
+      .hero-title span {
+        display: block;
+        color: var(--rose);
+        font-style: italic;
+        font-size: clamp(3rem, 9vw, 7rem);
+      }
+
+      .hero-subtitle {
+        margin-top: 2rem;
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-style: italic;
+        color: var(--rose);
+        font-weight: 300;
+        letter-spacing: 0.05em;
+        opacity: 0;
+        animation: fadeUp 1s ease 0.9s forwards;
+      }
+
+      .divider-floral {
+        margin: 2rem auto;
+        width: 200px;
+        height: 20px;
+        opacity: 0;
+        animation: fadeUp 1s ease 1.1s forwards;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .divider-floral::before,
+      .divider-floral::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--blush));
+      }
+      .divider-floral::after {
+        background: linear-gradient(to left, transparent, var(--blush));
+      }
+      .divider-floral span {
+        color: var(--rose);
+        font-size: 1.2rem;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        color: var(--blush);
+        text-transform: uppercase;
+        opacity: 0;
+        animation: fadeIn 1s ease 2s forwards;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--blush), transparent);
+        animation: scrollAnim 2s ease-in-out infinite;
+      }
+      @keyframes scrollAnim {
+        0%,
+        100% {
+          transform: scaleY(1);
+          transform-origin: top;
+        }
+        50% {
+          transform: scaleY(0.3);
+          transform-origin: top;
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Cards Section */
+      .section {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-label {
+        text-align: center;
+        font-size: 0.8rem;
+        letter-spacing: 0.4em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        text-align: center;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: var(--deep);
+        margin-bottom: 1rem;
+      }
+
+      .section-title em {
+        color: var(--rose);
+      }
+
+      .section-desc {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto 4rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #7a5560;
+        font-style: italic;
+      }
+
+      /* Message cards */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: white;
+        border-radius: 2px;
+        padding: 2.5rem 2rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 30px rgba(200, 73, 106, 0.06);
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 50px rgba(200, 73, 106, 0.15);
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--blush),
+          var(--rose),
+          var(--gold)
+        );
+      }
+      .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.2rem;
+        display: block;
+        animation: sway 3s ease-in-out infinite;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(5deg);
+        }
+      }
+      .card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        color: var(--deep);
+        margin-bottom: 0.8rem;
+      }
+      .card p {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: #7a5560;
+        font-style: italic;
+      }
+      .card-number {
+        position: absolute;
+        bottom: 1.5rem;
+        right: 2rem;
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        font-weight: 700;
+        color: var(--pink-light);
+        line-height: 1;
+      }
+
+      /* Big quote section */
+      .quote-section {
+        padding: 8rem 2rem;
+        background: var(--deep);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+      .quote-section::before {
+        content: '"';
+        position: absolute;
+        top: -2rem;
+        left: 5%;
+        font-family: "Playfair Display", serif;
+        font-size: 30rem;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.03);
+        pointer-events: none;
+      }
+      .quote-text {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.6rem, 4vw, 3rem);
+        color: var(--cream);
+        font-style: italic;
+        max-width: 900px;
+        margin: 0 auto;
+        line-height: 1.5;
+        position: relative;
+        z-index: 1;
+      }
+      .quote-text span {
+        color: var(--blush);
+      }
+      .quote-author {
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.3em;
+        color: var(--gold);
+        text-transform: uppercase;
+      }
+
+      /* Wishes section */
+      .wishes {
+        padding: 6rem 2rem;
+        background: var(--pink-light);
+      }
+      .wishes-inner {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .wish-item {
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+        padding: 2rem 0;
+        border-bottom: 1px solid rgba(200, 73, 106, 0.1);
+        opacity: 0;
+        transform: translateX(-20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .wish-item.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .wish-num {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--blush);
+        line-height: 1;
+        min-width: 60px;
+      }
+      .wish-content h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        color: var(--deep);
+        margin-bottom: 0.5rem;
+      }
+      .wish-content p {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: #7a5560;
+        font-style: italic;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--deep);
+        padding: 5rem 2rem;
+        text-align: center;
+      }
+      .footer-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        color: var(--cream);
+        margin-bottom: 1.5rem;
+      }
+      .footer-title em {
+        color: var(--blush);
+      }
+      .hearts {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .hearts span {
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+      .hearts span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .hearts span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.3);
+        }
+      }
+      .footer-from {
+        font-size: 0.85rem;
+        letter-spacing: 0.3em;
+        color: rgba(253, 246, 238, 0.4);
+        text-transform: uppercase;
+      }
+
+      /* Confetti burst on load */
+      .confetti {
+        position: fixed;
+        pointer-events: none;
+        z-index: 1000;
+      }
+      .confetti-piece {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        animation: confettiFall 3s ease-out forwards;
+      }
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(0) rotate(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .wish-item {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        .wish-num {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- Falling petals -->
+    <div id="petals"></div>
+
+    <!-- Hero -->
+    <header>
+      <div class="bg-gradient"></div>
+      <div class="deco-ring ring1"></div>
+      <div class="deco-ring ring2"></div>
+      <div class="deco-ring ring3"></div>
+
+      <div class="hero-content">
+        <p class="date-badge">✦ Ngày Quốc Tế Phụ Nữ ✦</p>
+        <h1 class="hero-title">
+          Chúc Mừng
+          <span>8 tháng 3</span>
+        </h1>
+        <p class="hero-subtitle">
+          Kính tặng những người phụ nữ tuyệt vời nhất 🌸
+        </p>
+        <div class="divider-floral"><span>❀</span></div>
+      </div>
+
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        Khám phá
+      </div>
+    </header>
+
+    <!-- Cards -->
+    <div class="section">
+      <p class="section-label">✦ Dành Tặng ✦</p>
+      <h2 class="section-title">Những điều <em>đặc biệt</em></h2>
+      <p class="section-desc">
+        Hôm nay là ngày để tôn vinh sức mạnh, vẻ đẹp và tinh thần bất khuất của
+        mỗi người phụ nữ.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-icon">🌺</span>
+          <h3>Sắc Đẹp Rạng Ngời</h3>
+          <p>
+            Mỗi nụ cười của bạn là ánh nắng chiếu sáng cả văn phòng. Vẻ đẹp của
+            bạn không chỉ là ngoại hình mà còn là tâm hồn cao đẹp.
+          </p>
+          <div class="card-number">01</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">💪</span>
+          <h3>Mạnh Mẽ & Bản Lĩnh</h3>
+          <p>
+            Bạn vừa là người mẹ, người vợ, người đồng nghiệp tuyệt vời. Sức mạnh
+            bên trong bạn thật phi thường và đáng ngưỡng mộ.
+          </p>
+          <div class="card-number">02</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">⭐</span>
+          <h3>Tài Năng Xuất Sắc</h3>
+          <p>
+            Mỗi đóng góp của bạn là một viên gạch xây nên thành công của tập
+            thể. Tài năng của bạn là nguồn cảm hứng cho tất cả chúng tôi.
+          </p>
+          <div class="card-number">03</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌸</span>
+          <h3>Yêu Thương Lan Tỏa</h3>
+          <p>
+            Sự ân cần, chu đáo của bạn khiến môi trường làm việc trở nên ấm áp
+            và tràn đầy năng lượng tích cực.
+          </p>
+          <div class="card-number">04</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏆</span>
+          <h3>Thành Công Vang Dội</h3>
+          <p>
+            Chúc bạn luôn vươn tới những đỉnh cao mới, chinh phục mọi thử thách
+            và gặt hái thật nhiều thành công.
+          </p>
+          <div class="card-number">05</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌷</span>
+          <h3>Hạnh Phúc Trọn Vẹn</h3>
+          <p>
+            Mong bạn luôn được bình an, hạnh phúc và mọi ước mơ đều trở thành
+            hiện thực. Cuộc sống mỉm cười với bạn mỗi ngày.
+          </p>
+          <div class="card-number">06</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-section">
+      <p class="quote-text">
+        "Phụ nữ là những <span>bông hoa đẹp nhất</span> của cuộc đời — mạnh mẽ
+        như gai, ngát hương như cánh hoa và <span>rực rỡ</span> trong mọi hoàn
+        cảnh."
+      </p>
+      <p class="quote-author">✦ Lời tri ân từ tập thể công ty ✦</p>
+    </div>
+
+    <!-- Wishes -->
+    <div class="wishes">
+      <div class="wishes-inner">
+        <p
+          class="section-label"
+          style="text-align: center; margin-bottom: 0.5rem"
+        >
+          ✦ Những Lời Chúc ✦
+        </p>
+        <h2 class="section-title" style="margin-bottom: 3rem">
+          Từ <em>trái tim</em> chúng tôi
+        </h2>
+
+        <div class="wish-item">
+          <div class="wish-num">01</div>
+          <div class="wish-content">
+            <h4>Sức Khỏe Dồi Dào</h4>
+            <p>
+              Chúc chị em luôn tràn đầy sức sống, thật khỏe mạnh để cười thật
+              tươi mỗi sáng đến văn phòng.
+            </p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-num">02</div>
+          <div class="wish-content">
+            <h4>Sự Nghiệp Thăng Tiến</h4>
+            <p>
+              Chúc mọi dự án thuận lợi, mọi mục tiêu đều đạt được và sự nghiệp
+              ngày càng tỏa sáng rực rỡ hơn.
+            </p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-num">03</div>
+          <div class="wish-content">
+            <h4>Tình Yêu Ngọt Ngào</h4>
+            <p>
+              Chúc các chị em luôn được yêu thương, trân trọng và có những
+              khoảnh khắc hạnh phúc bên những người thân yêu.
+            </p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-num">04</div>
+          <div class="wish-content">
+            <h4>Gia Đình Ấm Êm</h4>
+            <p>
+              Chúc mái ấm gia đình luôn tràn ngập tiếng cười, bình yên và hạnh
+              phúc viên mãn.
+            </p>
+          </div>
+        </div>
+        <div class="wish-item" style="border-bottom: none">
+          <div class="wish-num">05</div>
+          <div class="wish-content">
+            <h4>Trẻ Mãi Không Già</h4>
+            <p>
+              Chúc chị em luôn trẻ trung, xinh đẹp và rạng ngời — vì thời gian
+              chỉ khiến các chị em thêm phần quyến rũ!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="hearts"><span>💕</span><span>🌸</span><span>💕</span></div>
+      <h2 class="footer-title">
+        Cảm ơn vì đã là<br /><em>những người phụ nữ tuyệt vời!</em>
+      </h2>
+      <p
+        style="
+          color: var(--blush);
+          font-style: italic;
+          font-size: 1.1rem;
+          margin-bottom: 1.5rem;
+        "
+      >
+        Chúc một ngày 8/3 thật vui vẻ, ý nghĩa và tràn ngập yêu thương 🌷
+      </p>
+      <p class="footer-from">✦ Với tất cả tình cảm — Tập thể công ty ✦</p>
+    </footer>
+
+    <script>
+      // Custom cursor
+      const cursor = document.getElementById("cursor");
+      const trail = document.getElementById("cursorTrail");
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+        setTimeout(() => {
+          trail.style.left = e.clientX + "px";
+          trail.style.top = e.clientY + "px";
+        }, 80);
+      });
+
+      // Petals
+      const petalsContainer = document.getElementById("petals");
+      function createPetal() {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 4 + Math.random() * 6 + "s";
+        p.style.animationDelay = Math.random() * 4 + "s";
+        p.style.width = 10 + Math.random() * 12 + "px";
+        p.style.height = 14 + Math.random() * 14 + "px";
+        const hue = 340 + Math.random() * 20;
+        p.style.background = `radial-gradient(ellipse at 30% 30%, hsl(${hue},80%,88%), hsl(${hue},70%,75%))`;
+        petalsContainer.appendChild(p);
+        setTimeout(() => p.remove(), 10000);
+      }
+      setInterval(createPetal, 300);
+      for (let i = 0; i < 8; i++) setTimeout(createPetal, i * 100);
+
+      // Scroll reveal for wish items
+      const items = document.querySelectorAll(".wish-item");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 120);
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+      items.forEach((el) => observer.observe(el));
+
+      // Confetti burst on load
+      const colors = ["#c8496a", "#f2afc3", "#d4a853", "#fce8ef", "#3a1a28"];
+      function burst() {
+        for (let i = 0; i < 60; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.cssText = `
+        left: ${40 + Math.random() * 20}vw;
+        top: ${Math.random() * 30}vh;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius: ${Math.random() > 0.5 ? "50%" : "0"};
+        animation-delay: ${Math.random() * 1}s;
+        animation-duration: ${2 + Math.random() * 2}s;
+        transform: rotate(${Math.random() * 360}deg);
+      `;
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 4000);
+        }
+      }
+      window.addEventListener("load", () => setTimeout(burst, 800));
+    </script>
+  </body>
+</html>
